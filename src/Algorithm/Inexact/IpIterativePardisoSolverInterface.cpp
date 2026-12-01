@@ -492,7 +492,7 @@ void write_iajaa_matrix(
       mat_file << std::setprecision(std::numeric_limits<Number>::digits10 + 1);
 
       for( i = 0; i < N; i++ )
-         for( j = ia[i]; j < ia[i + 1] - 1; j++ )
+         for( j = ia[i]; j < ia[i + 1]; j++ )
          {
             mat_file << ' ' << i + 1 << ' ' << ja[j - 1] << ' ' << a_[j - 1] << std::endl;
          }
