@@ -55,7 +55,7 @@ protected:
       const Vector& x,
       Number        beta,
       Vector&       y
-   ) const
+   ) const IPOPT_OVERRIDE
    {
       // Since this matrix is symmetric, this is the same operation as MultVector
       MultVector(alpha, x, beta, y);
@@ -68,7 +68,7 @@ protected:
    virtual void ComputeColAMaxImpl(
       Vector& cols_norms,
       bool    init
-   ) const
+   ) const IPOPT_OVERRIDE
    {
       ComputeRowAMaxImpl(cols_norms, init);
    }
@@ -104,7 +104,7 @@ public:
    /** Pure virtual method for creating a new matrix of this specific type. */
    virtual SymMatrix* MakeNewSymMatrix() const = 0;
 
-   virtual Matrix* MakeNew() const
+   virtual Matrix* MakeNew() const IPOPT_OVERRIDE
    {
       return MakeNewSymMatrix();
    }

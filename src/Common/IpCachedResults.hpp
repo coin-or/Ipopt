@@ -356,7 +356,7 @@ protected:
    virtual void ReceiveNotification(
       NotifyType     notify_type,
       const Subject* subject
-   );
+   ) IPOPT_OVERRIDE;
 
 private:
 
