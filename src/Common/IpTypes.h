@@ -32,6 +32,18 @@
 #  define IPOPT_UNUSED
 #endif
 
+/** Macro for marking a virtual function as overriding a base class function.
+ * Expands to the C++11 `override` specifier when compiling as C++11 or
+ * later, and to nothing for earlier language standards (e.g., C++98),
+ * which Ipopt still supports. This lets compilers check overrides (and
+ * silences downstream warnings) without requiring C++11.
+ */
+#if defined(__cplusplus) && __cplusplus >= 201103L
+#  define IPOPT_OVERRIDE override
+#else
+#  define IPOPT_OVERRIDE
+#endif
+
 #ifndef IPOPT_CALLCONV
 #ifdef _MSC_VER
 /** @since Ipopt 3.14.0 */
