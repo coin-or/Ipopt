@@ -26853,26 +26853,6 @@ printf "%s\n" "$as_me: FINALIZE_FLAGS for HSLLib:" >&6;}
         HSLLIB_LFLAGS="$temp_LFLAGS ${HSLLIB_LFLAGS}"
       fi
 
-      # setup XYZ_EXPORT symbol for library users
-      libexport_attribute=
-      if test "$enable_shared" = yes ; then
-        case $build_os in
-          cygwin* | mingw* | msys* | cegcc* )
-            libexport_attribute="__declspec(dllimport)"
-            if test "$enable_static" = yes ; then
-              as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
-            fi
-          ;;
-        esac
-      fi
-
-printf "%s\n" "#define HSLLIB_EXPORT $libexport_attribute" >>confdefs.h
-
-
-      # add -DXYZ_BUILD to XYZ_CFLAGS
-      HSLLIB_CFLAGS="${HSLLIB_CFLAGS} -DHSLLIB_BUILD"
-
-      # Define BUILDTOOLS_DEBUG to enable debugging output
       if test "$BUILDTOOLS_DEBUG" = 1 ; then
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: HSLLIB_LFLAGS_NOPC: \"${HSLLIB_LFLAGS_NOPC}\"" >&5
 printf "%s\n" "$as_me: HSLLIB_LFLAGS_NOPC: \"${HSLLIB_LFLAGS_NOPC}\"" >&6;}
@@ -26885,6 +26865,25 @@ printf "%s\n" "$as_me: HSLLIB_LFLAGS: \"${HSLLIB_LFLAGS}\"" >&6;}
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: HSLLIB_CFLAGS: \"${HSLLIB_CFLAGS}\"" >&5
 printf "%s\n" "$as_me: HSLLIB_CFLAGS: \"${HSLLIB_CFLAGS}\"" >&6;}
       fi
+
+
+    libexport_attribute=
+    if test "$enable_shared" = yes ; then
+      case $build_os in
+        cygwin* | mingw* | msys* | cegcc* )
+          libexport_attribute="__declspec(dllimport)"
+          if test "$enable_static" = yes ; then
+            as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
+          fi
+        ;;
+      esac
+    fi
+
+
+printf "%s\n" "#define HSLLIB_EXPORT $libexport_attribute" >>confdefs.h
+
+      HSLLIB_CFLAGS="${HSLLIB_CFLAGS} -DHSLLIB_BUILD"
+
 
 
   case $precision in
@@ -28441,7 +28440,7 @@ else case e in #(
 JAVA_TEST=Test.java
 CLASS_TEST=Test.class
 cat << \EOF > $JAVA_TEST
-/* #line 28444 "configure" */
+/* #line 28443 "configure" */
 public class Test {
 }
 EOF
@@ -29460,26 +29459,6 @@ printf "%s\n" "$as_me: FINALIZE_FLAGS for IpoptLib:" >&6;}
         IPOPTLIB_LFLAGS="$temp_LFLAGS ${IPOPTLIB_LFLAGS}"
       fi
 
-      # setup XYZ_EXPORT symbol for library users
-      libexport_attribute=
-      if test "$enable_shared" = yes ; then
-        case $build_os in
-          cygwin* | mingw* | msys* | cegcc* )
-            libexport_attribute="__declspec(dllimport)"
-            if test "$enable_static" = yes ; then
-              as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
-            fi
-          ;;
-        esac
-      fi
-
-printf "%s\n" "#define IPOPTLIB_EXPORT $libexport_attribute" >>confdefs.h
-
-
-      # add -DXYZ_BUILD to XYZ_CFLAGS
-      IPOPTLIB_CFLAGS="${IPOPTLIB_CFLAGS} -DIPOPTLIB_BUILD"
-
-      # Define BUILDTOOLS_DEBUG to enable debugging output
       if test "$BUILDTOOLS_DEBUG" = 1 ; then
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: IPOPTLIB_LFLAGS_NOPC: \"${IPOPTLIB_LFLAGS_NOPC}\"" >&5
 printf "%s\n" "$as_me: IPOPTLIB_LFLAGS_NOPC: \"${IPOPTLIB_LFLAGS_NOPC}\"" >&6;}
@@ -29507,26 +29486,6 @@ printf "%s\n" "$as_me: FINALIZE_FLAGS for IpoptAmplInterfaceLib:" >&6;}
         IPOPTAMPLINTERFACELIB_LFLAGS="$temp_LFLAGS ${IPOPTAMPLINTERFACELIB_LFLAGS}"
       fi
 
-      # setup XYZ_EXPORT symbol for library users
-      libexport_attribute=
-      if test "$enable_shared" = yes ; then
-        case $build_os in
-          cygwin* | mingw* | msys* | cegcc* )
-            libexport_attribute="__declspec(dllimport)"
-            if test "$enable_static" = yes ; then
-              as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
-            fi
-          ;;
-        esac
-      fi
-
-printf "%s\n" "#define IPOPTAMPLINTERFACELIB_EXPORT $libexport_attribute" >>confdefs.h
-
-
-      # add -DXYZ_BUILD to XYZ_CFLAGS
-      IPOPTAMPLINTERFACELIB_CFLAGS="${IPOPTAMPLINTERFACELIB_CFLAGS} -DIPOPTAMPLINTERFACELIB_BUILD"
-
-      # Define BUILDTOOLS_DEBUG to enable debugging output
       if test "$BUILDTOOLS_DEBUG" = 1 ; then
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: IPOPTAMPLINTERFACELIB_LFLAGS_NOPC: \"${IPOPTAMPLINTERFACELIB_LFLAGS_NOPC}\"" >&5
 printf "%s\n" "$as_me: IPOPTAMPLINTERFACELIB_LFLAGS_NOPC: \"${IPOPTAMPLINTERFACELIB_LFLAGS_NOPC}\"" >&6;}
@@ -29554,26 +29513,6 @@ printf "%s\n" "$as_me: FINALIZE_FLAGS for SIpoptLib:" >&6;}
         SIPOPTLIB_LFLAGS="$temp_LFLAGS ${SIPOPTLIB_LFLAGS}"
       fi
 
-      # setup XYZ_EXPORT symbol for library users
-      libexport_attribute=
-      if test "$enable_shared" = yes ; then
-        case $build_os in
-          cygwin* | mingw* | msys* | cegcc* )
-            libexport_attribute="__declspec(dllimport)"
-            if test "$enable_static" = yes ; then
-              as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
-            fi
-          ;;
-        esac
-      fi
-
-printf "%s\n" "#define SIPOPTLIB_EXPORT $libexport_attribute" >>confdefs.h
-
-
-      # add -DXYZ_BUILD to XYZ_CFLAGS
-      SIPOPTLIB_CFLAGS="${SIPOPTLIB_CFLAGS} -DSIPOPTLIB_BUILD"
-
-      # Define BUILDTOOLS_DEBUG to enable debugging output
       if test "$BUILDTOOLS_DEBUG" = 1 ; then
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: SIPOPTLIB_LFLAGS_NOPC: \"${SIPOPTLIB_LFLAGS_NOPC}\"" >&5
 printf "%s\n" "$as_me: SIPOPTLIB_LFLAGS_NOPC: \"${SIPOPTLIB_LFLAGS_NOPC}\"" >&6;}
@@ -29601,26 +29540,6 @@ printf "%s\n" "$as_me: FINALIZE_FLAGS for SIpoptAmplInterfaceLib:" >&6;}
         SIPOPTAMPLINTERFACELIB_LFLAGS="$temp_LFLAGS ${SIPOPTAMPLINTERFACELIB_LFLAGS}"
       fi
 
-      # setup XYZ_EXPORT symbol for library users
-      libexport_attribute=
-      if test "$enable_shared" = yes ; then
-        case $build_os in
-          cygwin* | mingw* | msys* | cegcc* )
-            libexport_attribute="__declspec(dllimport)"
-            if test "$enable_static" = yes ; then
-              as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
-            fi
-          ;;
-        esac
-      fi
-
-printf "%s\n" "#define SIPOPTAMPLINTERFACELIB_EXPORT $libexport_attribute" >>confdefs.h
-
-
-      # add -DXYZ_BUILD to XYZ_CFLAGS
-      SIPOPTAMPLINTERFACELIB_CFLAGS="${SIPOPTAMPLINTERFACELIB_CFLAGS} -DSIPOPTAMPLINTERFACELIB_BUILD"
-
-      # Define BUILDTOOLS_DEBUG to enable debugging output
       if test "$BUILDTOOLS_DEBUG" = 1 ; then
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: SIPOPTAMPLINTERFACELIB_LFLAGS_NOPC: \"${SIPOPTAMPLINTERFACELIB_LFLAGS_NOPC}\"" >&5
 printf "%s\n" "$as_me: SIPOPTAMPLINTERFACELIB_LFLAGS_NOPC: \"${SIPOPTAMPLINTERFACELIB_LFLAGS_NOPC}\"" >&6;}
@@ -29633,6 +29552,40 @@ printf "%s\n" "$as_me: SIPOPTAMPLINTERFACELIB_LFLAGS: \"${SIPOPTAMPLINTERFACELIB
         { printf "%s\n" "$as_me:${as_lineno-$LINENO}: SIPOPTAMPLINTERFACELIB_CFLAGS: \"${SIPOPTAMPLINTERFACELIB_CFLAGS}\"" >&5
 printf "%s\n" "$as_me: SIPOPTAMPLINTERFACELIB_CFLAGS: \"${SIPOPTAMPLINTERFACELIB_CFLAGS}\"" >&6;}
       fi
+
+
+    libexport_attribute=
+    if test "$enable_shared" = yes ; then
+      case $build_os in
+        cygwin* | mingw* | msys* | cegcc* )
+          libexport_attribute="__declspec(dllimport)"
+          if test "$enable_static" = yes ; then
+            as_fn_error $? "Cannot do DLL and static LIB builds simultaneously. Do not add --enable-static without --disable-shared." "$LINENO" 5
+          fi
+        ;;
+      esac
+    fi
+
+
+printf "%s\n" "#define IPOPTLIB_EXPORT $libexport_attribute" >>confdefs.h
+
+      IPOPTLIB_CFLAGS="${IPOPTLIB_CFLAGS} -DIPOPTLIB_BUILD"
+
+
+printf "%s\n" "#define IPOPTAMPLINTERFACELIB_EXPORT $libexport_attribute" >>confdefs.h
+
+      IPOPTAMPLINTERFACELIB_CFLAGS="${IPOPTAMPLINTERFACELIB_CFLAGS} -DIPOPTAMPLINTERFACELIB_BUILD"
+
+
+printf "%s\n" "#define SIPOPTLIB_EXPORT $libexport_attribute" >>confdefs.h
+
+      SIPOPTLIB_CFLAGS="${SIPOPTLIB_CFLAGS} -DSIPOPTLIB_BUILD"
+
+
+printf "%s\n" "#define SIPOPTAMPLINTERFACELIB_EXPORT $libexport_attribute" >>confdefs.h
+
+      SIPOPTAMPLINTERFACELIB_CFLAGS="${SIPOPTAMPLINTERFACELIB_CFLAGS} -DSIPOPTAMPLINTERFACELIB_BUILD"
+
 
 
 
