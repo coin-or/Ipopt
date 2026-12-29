@@ -62,7 +62,11 @@ Ma97SolverInterface::~Ma97SolverInterface()
       delete[] scaling_;
    }
 
-   ma97_finalise(&akeep_, &fkeep_);
+   // ma97_finalise is still NULL if loading the HSL library failed
+   if( ma97_finalise != NULL )
+   {
+      ma97_finalise(&akeep_, &fkeep_);
+   }
 }
 
 void Ma97SolverInterface::RegisterOptions(

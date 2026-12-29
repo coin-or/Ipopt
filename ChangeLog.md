@@ -12,6 +12,8 @@ More detailed information about incremental changes can be found in the
 - Fix segmentation fault when trying to check function values for non-finite values
   when evaluation failed and check_derivatives_for_naninf has been enabled
   [#866, by Steven R. Hall].
+- Fixed segmentation fault when the MA97 interface is destroyed or reinitialized after
+  the HSL library could not be loaded [#909].
 
 ### 3.14.20 (2026-08-27)
 
