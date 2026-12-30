@@ -448,7 +448,7 @@ protected:
       EJournalCategory /*category*/,
       EJournalLevel    /*level*/,
       const char*      str
-   );
+   ) IPOPT_OVERRIDE;
 
    /** Printf to the designated output location */
    virtual void PrintfImpl(
@@ -456,10 +456,10 @@ protected:
       EJournalLevel    /*level*/,
       const char*      pformat,
       va_list          ap
-   );
+   ) IPOPT_OVERRIDE;
 
    /** Flush output buffer.*/
-   virtual void FlushBufferImpl();
+   virtual void FlushBufferImpl() IPOPT_OVERRIDE;
    ///@}
 
 private:
@@ -524,7 +524,7 @@ protected:
       EJournalCategory /*category*/,
       EJournalLevel    /*level*/,
       const char*      str
-   );
+   ) IPOPT_OVERRIDE;
 
    /** Printf to the designated output location */
    virtual void PrintfImpl(
@@ -532,10 +532,10 @@ protected:
       EJournalLevel    /*level*/,
       const char*      pformat,
       va_list          ap
-   );
+   ) IPOPT_OVERRIDE;
 
    /** Flush output buffer.*/
-   virtual void FlushBufferImpl();
+   virtual void FlushBufferImpl() IPOPT_OVERRIDE;
    ///@}
 
 private:
