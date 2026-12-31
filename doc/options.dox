@@ -1134,6 +1134,7 @@ Possible values:
  - pardiso: use the Pardiso package from pardiso-project.org
  - pardisomkl: use the Pardiso package from Intel MKL
  - spral: use the Spral package
+ - accelerate: use the Accelerate framework from Apple
  - wsmp: use the Wsmp package
  - mumps: use the Mumps package
  - custom: use custom linear solver (expert use)
@@ -2333,6 +2334,21 @@ Possible values:
  The default value for this string option is "yes".
 
 Possible values: yes, no
+</blockquote>
+
+
+\subsection OPT_Accelerate_Linear_Solver Accelerate Linear Solver
+
+\anchor OPT_accelerate_pivtol
+<strong>accelerate_pivtol</strong>: Pivot tolerance for the linear solver Accelerate.
+<blockquote>
+ A smaller number pivots for sparsity, a larger number pivots for stability. The valid range for this real option is 0 &le; accelerate_pivtol &le; 0.5 and its default value is 10<sup>-08</sup>.
+</blockquote>
+
+\anchor OPT_accelerate_pivtolmax
+<strong>accelerate_pivtolmax</strong>: Maximum pivot tolerance for the linear solver Accelerate.
+<blockquote>
+ Ipopt may increase accelerate_pivtol as high as accelerate_pivtolmax to get a more accurate solution to the linear system. The valid range for this real option is 0 &le; accelerate_pivtolmax &le; 0.5 and its default value is 0.1.
 </blockquote>
 
 

@@ -429,6 +429,16 @@ A guide for building %Ipopt with Spral on Ubuntu Linux is also avaiable
 (some GitHub URLs need to be adjusted to use coin-or/Ipopt instead of lanl-ansi/Ipopt).
 More information on the Spral interface of %Ipopt can be found in \cite Tasseff2019.
 
+\subsection DOWNLOAD_ACCELERATE Accelerate Framework by Apple
+
+The Accelerate framework is part of macOS and includes sparse direct solvers.
+%Ipopt can use them on macOS 13 or newer with the Clang compiler from Xcode.
+
+If configure finds the sparse solvers, option \ref OPT_linear_solver "linear_solver"
+can be set to `accelerate`. This is the default if %Ipopt is built without any other linear solver.
+Specifying `--disable-accelerate` as option for configure disables the check
+for the sparse solvers.
+
 \subsection DOWNLOAD_WSMP WSMP (Watson Sparse Matrix Package)
 
 If you would like to compile %Ipopt with WSMP, you need to obtain the
@@ -849,6 +859,7 @@ Regarding dependencies of %Ipopt, the situation is as follows:
   The Pardiso library contains a single-precision version of its solver.
 - The interface to WSMP is not available.
 - The interface to SPRAL is not available.
+- The interface to the sparse solvers of Accelerate is not available.
 
 When building %Ipopt for single-precision arithmetic, the default for option \ref OPT_tol "tol" is changed to 1e-5.
 
@@ -890,5 +901,6 @@ Regarding dependencies of %Ipopt, the situation is as follows:
 - The interface for Pardiso from Intel MKL is available if the ILP64 variant of Intel MKL is used for Blas/Lapack.
 - The interface to WSMP is not available.
 - The interface to SPRAL is not available.
+- The interface to the sparse solvers of Accelerate is not available.
 
 */

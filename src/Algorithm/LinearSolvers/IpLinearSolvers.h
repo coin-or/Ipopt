@@ -21,6 +21,8 @@
 #define IPOPTLINEARSOLVER_SPRAL   0x100u
 #define IPOPTLINEARSOLVER_WSMP    0x200u
 #define IPOPTLINEARSOLVER_MUMPS   0x400u
+/** @since 3.14.21 */
+#define IPOPTLINEARSOLVER_ACCELERATE 0x800u
 
 #ifdef __cplusplus
 extern "C"

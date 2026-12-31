@@ -146,6 +146,8 @@ required:
 
     -   [SPRAL](https://github.com/ralna/spral) (Sparse Parallel Robust Algorithms Library)
 
+    -   [Accelerate](https://developer.apple.com/documentation/accelerate) Framework by Apple (macOS 13 or newer)
+
     -   [WSMP](http://researcher.ibm.com/view_project.php?id=1426) (Watson Sparse Matrix Package)
 
     You must include at least one of the linear solvers above in order

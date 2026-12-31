@@ -139,6 +139,12 @@ Contributors:
   src/Algorithm/LinearSolvers/IpSpralSolverInterface.hpp
   src/Algorithm/LinearSolvers/IpSpralSolverInterface.cpp
 
+- Fabian Wein (Friedrich-Alexander-Universitaet Erlangen-Nuernberg)
+  Accelerate interface
+
+  src/Algorithm/LinearSolvers/IpAccelerateSolverInterface.hpp
+  src/Algorithm/LinearSolvers/IpAccelerateSolverInterface.cpp
+
 
 Contributors of code that is no longer included in Ipopt distribution:
 

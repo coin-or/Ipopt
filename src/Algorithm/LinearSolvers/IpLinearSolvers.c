@@ -52,6 +52,10 @@ IpoptLinearSolver IpoptGetAvailableLinearSolvers(
    solvers |= IPOPTLINEARSOLVER_SPRAL;
 #endif
 
+#ifdef IPOPT_HAS_ACCELERATE
+   solvers |= IPOPTLINEARSOLVER_ACCELERATE;
+#endif
+
 #if !defined(IPOPT_SINGLE) && defined(IPOPT_HAS_WSMP)
    solvers |= IPOPTLINEARSOLVER_WSMP;
 #endif

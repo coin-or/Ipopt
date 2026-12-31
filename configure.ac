@@ -243,6 +243,43 @@ else
   AM_CONDITIONAL([COIN_HAS_SPRAL],[false])
 fi
 
+##############
+# ACCELERATE #
+##############
+
+AC_ARG_ENABLE([accelerate],
+  [AS_HELP_STRING([--disable-accelerate],[disable check for sparse solvers in the Accelerate framework from Apple])],
+  [case "$enableval" in
+     no | yes) ;;
+     *)
+       AC_MSG_ERROR([invalid argument for --enable-accelerate: $enableval]);;
+   esac
+   checkaccelerate=$enableval],
+  [checkaccelerate=yes])
+
+# check for Accelerate only if building for double precision and 32-bit integers
+# SparseGetInertia is available since macOS 13, the warning flag makes the check fail for older deployment targets
+have_accelerate=no
+if test $checkaccelerate$precision$intsize = yesdouble32 ; then
+  AC_MSG_CHECKING([for sparse solvers with inertia in Accelerate framework])
+  AC_LANG_PUSH(C++)
+  accelerate_save_LIBS="$LIBS"
+  accelerate_save_CXXFLAGS="$CXXFLAGS"
+  LIBS="-framework Accelerate $LIBS"
+  CXXFLAGS="$CXXFLAGS -Werror=unguarded-availability-new"
+  AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <Accelerate/Accelerate.h>]],
+    [[int num; SparseGetInertia(SparseOpaqueFactorization_Double(), &num, &num, &num);]])],
+    [have_accelerate=yes
+     IPOPTLIB_LFLAGS="-framework Accelerate $IPOPTLIB_LFLAGS"
+     AC_DEFINE(IPOPT_HAS_ACCELERATE,1,[Define to 1 if the sparse solvers of the Accelerate framework are available])
+    ])
+  LIBS="$accelerate_save_LIBS"
+  CXXFLAGS="$accelerate_save_CXXFLAGS"
+  AC_LANG_POP(C++)
+  AC_MSG_RESULT([$have_accelerate])
+fi
+AM_CONDITIONAL([HAVE_ACCELERATE],[test $have_accelerate = yes])
+
 ########
 # WSMP #
 ########
