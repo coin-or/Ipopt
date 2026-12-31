@@ -47,6 +47,9 @@
 /* Define to 1 if SPRAL is available */
 /* #undef IPOPT_HAS_SPRAL */
 
+/* Define to 1 if the sparse solvers of the Accelerate framework are available */
+/* #undef IPOPT_HAS_ACCELERATE */
+
 /* Define to 1 if WSMP is available */
 /* #undef IPOPT_HAS_WSMP */
 

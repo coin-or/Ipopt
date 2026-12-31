@@ -65,6 +65,9 @@
 #ifdef IPOPT_HAS_SPRAL
 # include "IpSpralSolverInterface.hpp"
 #endif
+#ifdef IPOPT_HAS_ACCELERATE
+# include "IpAccelerateSolverInterface.hpp"
+#endif
 #ifdef IPOPT_HAS_WSMP
 # include "IpWsmpSolverInterface.hpp"
 # include "IpIterativeWsmpSolverInterface.hpp"
@@ -189,6 +192,12 @@ void AlgorithmBuilder::RegisterOptions(
       descrs.push_back("use the Spral package");
    }
 
+   if( availablesolvers & IPOPTLINEARSOLVER_ACCELERATE )
+   {
+      options.push_back("accelerate");
+      descrs.push_back("use the Accelerate framework from Apple");
+   }
+
    if( availablesolvers & IPOPTLINEARSOLVER_WSMP )
    {
       options.push_back("wsmp");
@@ -244,6 +253,10 @@ void AlgorithmBuilder::RegisterOptions(
    else if( availablesolverslinked & IPOPTLINEARSOLVER_MA77 )
    {
       defaultsolver = "ma77";
+   }
+   else if( availablesolverslinked & IPOPTLINEARSOLVER_ACCELERATE )
+   {
+      defaultsolver = "accelerate";
    }
    else if( availablesolvers & IPOPTLINEARSOLVER_MA27 )
    {
@@ -478,6 +491,13 @@ SmartPtr<SymLinearSolver> AlgorithmBuilder::SymLinearSolverFactory(
    else if( linear_solver == "spral" )
    {
       SolverInterface = new SpralSolverInterface();
+   }
+#endif
+
+#ifdef IPOPT_HAS_ACCELERATE
+   else if( linear_solver == "accelerate" )
+   {
+      SolverInterface = new AccelerateSolverInterface();
    }
 #endif
 

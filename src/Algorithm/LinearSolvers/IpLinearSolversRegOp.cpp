@@ -26,6 +26,9 @@
 #ifdef IPOPT_HAS_SPRAL
 # include "IpSpralSolverInterface.hpp"
 #endif
+#ifdef IPOPT_HAS_ACCELERATE
+# include "IpAccelerateSolverInterface.hpp"
+#endif
 #ifdef IPOPT_HAS_WSMP
 # include "IpWsmpSolverInterface.hpp"
 # include "IpIterativeWsmpSolverInterface.hpp"
@@ -104,6 +107,14 @@ void RegisterOptions_LinearSolvers(
    {
       roptions->SetRegisteringCategory("SPRAL Linear Solver");
       SpralSolverInterface::RegisterOptions(roptions);
+   }
+#endif
+
+#ifdef IPOPT_HAS_ACCELERATE
+   if( availablesolvers & IPOPTLINEARSOLVER_ACCELERATE )
+   {
+      roptions->SetRegisteringCategory("Accelerate Linear Solver");
+      AccelerateSolverInterface::RegisterOptions(roptions);
    }
 #endif
 

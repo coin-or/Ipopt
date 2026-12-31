@@ -999,6 +999,7 @@ void IpoptApplication::RegisterAllIpoptOptions(
    roptions->SetRegisteringCategory("Pardiso (pardiso-project.org) Linear Solver", 190000);
    roptions->SetRegisteringCategory("Pardiso (MKL) Linear Solver", 189000);
    roptions->SetRegisteringCategory("SPRAL Linear Solver", 180000);
+   roptions->SetRegisteringCategory("Accelerate Linear Solver", 175000);
    roptions->SetRegisteringCategory("WSMP Linear Solver", 170000);
    roptions->SetRegisteringCategory("Mumps Linear Solver", 160000);
    roptions->SetRegisteringCategory("MA28 Linear Solver", 150000);

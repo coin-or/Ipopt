@@ -222,6 +222,10 @@ if COIN_HAS_SPRAL
   libipopt_la_SOURCES += Algorithm/LinearSolvers/IpSpralSolverInterface.cpp
 endif
 
+if HAVE_ACCELERATE
+  libipopt_la_SOURCES += Algorithm/LinearSolvers/IpAccelerateSolverInterface.cpp
+endif
+
 if BUILD_INEXACT
 libipopt_la_SOURCES += \
   Algorithm/Inexact/IpInexactAlgBuilder.cpp \

@@ -2347,6 +2347,7 @@ PREDEFINED             = IPOPT_HAS_ASL \
                          IPOPT_HAS_LAPACK \
                          IPOPT_HAS_MUMPS \
                          IPOPT_HAS_SPRAL \
+                         IPOPT_HAS_ACCELERATE \
                          IPOPT_HAS_LINEARSOLVERLOADER \
                          HAVE_CFLOAT \
                          HAVE_CIEEEFP \
